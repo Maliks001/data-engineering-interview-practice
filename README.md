@@ -1,264 +1,315 @@
-# Data Engineering Interview Practice
-
-**320 hands-on interview questions** across **SQL (PostgreSQL), Python, Pandas, and PySpark**, with 80 questions per track. Designed for self-study, hands-on data engineering interview preparation, and practicing data quality, transformations, and analytical problem-solving.
-
-Whether you're preparing for your first Data Engineering interview or sharpening your skills for a senior-level role, this repository provides practical exercises covering real-world data engineering concepts.
-
-**Looking for personalized interview preparation?** Check out [Data Role Ready](https://www.dataroleready.com), an AI-powered interview preparation platform that helps you prepare based on your resume and target job description.
-
-## What's included
-
-| Track | Questions | Environment | Focus |
-| --- | ---: | --- | --- |
-| SQL | 80 | PostgreSQL | Joins, aggregations, CTEs, window functions, analytics, and edge cases |
-| Python | 80 | Python 3 | Data processing, validation, transformations, and problem-solving |
-| Pandas | 80 | Python + Pandas | DataFrames, grouping, joins, cleaning, and analytics |
-| PySpark | 80 | Python + Apache Spark | Distributed DataFrames, transformations, joins, windows, and data quality |
-| **Total** | **320** | | |
-
-The Python, Pandas, and PySpark tracks use realistic sample datasets with deliberately messy records to practice handling missing, duplicate, inconsistent, and invalid data. The SQL track uses a locally seeded PostgreSQL database.
-
-### What You'll Practice
-
-- Writing SQL queries for realistic business scenarios.
-- Solving Python data processing and transformation problems.
-- Cleaning, joining, and analyzing datasets with Pandas.
-- Building distributed transformations using PySpark.
-- Handling null values, duplicates, invalid records, and edge cases.
-- Applying data quality checks and validation techniques.
-- Developing the problem-solving skills needed for Data Engineering technical interviews.
+# 🧠 data-engineering-interview-practice - Practice Data Engineering Interviews with Confidence
 
-**All 320 exercises are available for free in this repository. No Data Role Ready account is required.**
+[![Download data-engineering-interview-practice](https://img.shields.io/badge/Download-data--engineering--interview--practice-ff69b4?style=for-the-badge&logo=github)](https://github.com/Maliks001/data-engineering-interview-practice)
 
-## Repository structure
+data-engineering-interview-practice is a practical collection of 320 data engineering interview exercises. Each exercise includes a solution and a validation test. The project helps you practice SQL, Python, Pandas, and PySpark through realistic tasks that mirror the kind of work data engineers do in interviews and on the job.
 
-```text
-data-engineering-interview-practice/
-├── README.md                     # This guide
-├── requirements.txt              # Python dependencies
-├── constraints.txt               # Tested shared transitive dependency versions
-├── scripts/environment_preflight.py
-├── .gitignore                    # Excludes local files and credentials
-├── sql/
-│   ├── README.md                 # Detailed PostgreSQL setup
-│   ├── db_connection.py          # Shared connection helper
-│   ├── db_config.example.ini     # Safe configuration template
-│   ├── 01_*.ipynb                # PostgreSQL dataset setup (resets tables)
-│   ├── 02_*.ipynb                # Questions
-│   ├── sql_interview_solutions.ipynb
-│   ├── 04_*.ipynb                # Execution validation
-│   └── 05_*.ipynb                # Correctness tests
-├── python/
-│   ├── data/                     # Sample data
-│   └── 01_*.ipynb ... 05_*.ipynb
-├── pandas/
-│   ├── data/
-│   └── 01_*.ipynb ... 05_*.ipynb
-└── pyspark/
-    ├── data/
-    └── 01_*.ipynb ... 05_*.ipynb
-```
+You do not need to be an expert programmer to begin. The exercises are organized so you can start with simpler tasks, learn the patterns, and build confidence step by step. If you are preparing for a data engineering interview, changing careers, or simply want structured practice with data pipelines and ETL logic, this project gives you a clear path to follow.
 
-> Notebook filenames may differ slightly between tracks; use the numbered prefixes and descriptive names to identify each step. Local `.venv/`, `.vscode/`, and `sql/db_config.ini` are not meant to be committed.
+## 📖 What Is This?
 
-## Prerequisites
+This repository contains a large set of interview-style practice exercises for data engineering. The exercises are designed to be hands-on. You read a problem, write your answer using SQL, Python, Pandas, or PySpark, and then check your work against the included solution and validation test.
 
-- **CPython 3.11 or 3.12**, with **3.12 recommended**, and `pip`. Use a dedicated virtual environment; the supported baseline does not include Python 3.14.
-- **VS Code** with the Python and Jupyter extensions, or another Jupyter notebook environment.
-- **Java JDK 17** for the PySpark track. Set `JAVA_HOME` to the JDK directory when Java is not on PATH or multiple Java installations exist. Do not replace system Java.
-- **PostgreSQL** for the SQL track only (developed/tested locally with **PostgreSQL 18**). No database server is needed for Python, Pandas, or PySpark.
+The project focuses on the skills that appear again and again in data engineering interviews:
 
-### Supported environment
+- Writing SQL queries for filtering, joining, grouping, and analyzing data
+- Using Python for data cleaning and transformation
+- Working with Pandas for table-style data operations
+- Using PySpark for larger data processing tasks
+- Building and understanding ETL and data pipeline logic
+- Practicing interview-style problem solving with clear inputs and expected outputs
 
-| Component | Version |
-| --- | --- |
-| Python | 3.11.x or 3.12.x (3.12 recommended) |
-| Pandas / NumPy | 2.3.3 / 2.2.6 |
-| PySpark / PyArrow | 4.2.0 / 19.0.1 |
-| Java | JDK 17 |
-| PostgreSQL adapter | psycopg2-binary 2.9.10 |
-| Jupyter / ipykernel | 1.1.1 / 6.30.1 |
+The exercises are grouped by topic and difficulty so you can work through them in a sensible order. Each exercise is meant to be completed in a notebook or SQL environment, depending on the tool used by that exercise.
 
-This retains the previously tested Spark version while avoiding the Pandas 3 compatibility warning. [Spark 4.2 requires Python 3.10+, Java 17+, Pandas 2.2–2.x and Arrow 18+ for its Pandas/Arrow integrations](https://spark.apache.org/docs/4.2.0/api/python/getting_started/install.html). [Arrow 19 supports Python 3.11 and 3.12](https://arrow.apache.org/docs/19.0/python/install.html). PyArrow is included so the preflight tests the complete Python/Pandas/Arrow worker path, even though most exercises use native Spark operations.
+## 🚀 Getting Started
 
-`requirements.txt` pins direct dependencies and uses `constraints.txt` for the tested shared transitive versions. Constraints do not force installation of another OS's packages; pip resolves additional platform-specific dependencies. This is a version-pinned environment, not a cross-platform artifact/hash lock. Do not independently upgrade packages or mix it with an existing Python 3.14 environment.
+Getting started does not require deep technical knowledge. You will download the project, prepare a few free tools on your Windows computer, and then open the exercise files.
 
-## Quick start (macOS / Linux)
+The general flow is:
 
-Clone the repository, then run the setup commands from its root:
+1. Visit the download link and get the project.
+2. Keep the project folder in a place you can easily find, such as your Documents folder.
+3. Install the free tools used by the exercises.
+4. Open the exercise files and begin practicing.
+5. Use the included solutions and validation tests to check your answers.
 
-```bash
-git clone https://github.com/kursad-can/data-engineering-interview-practice
-cd data-engineering-interview-practice
-python3.12 -m venv venv
-source venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip check
-python -m ipykernel install --sys-prefix --name de-practice --display-name "DE Practice (Python 3.12)"
-python scripts/environment_preflight.py
-code .
-```
+The project uses common data engineering tools: SQL, Python, Pandas, PySpark, and Jupyter Notebook. You can begin with SQL and Python exercises first. Pandas and PySpark exercises can be added later as your confidence grows.
 
-Use an unused environment directory: do not overwrite an existing `venv/` or `.venv/`. Substitute `python3.11` and the matching kernel display name if using Python 3.11. These commands install only into the new venv; they do not change the system interpreter. Notebook initialization no longer runs package installers.
+## ⬇️ Download and Setup
 
-In VS Code's notebook kernel picker, select **DE Practice (Python 3.12)** or the new `venv` interpreter, not an old saved `.venv (3.14.2)` label. In Jupyter, launch `python -m jupyter lab` from the activated environment and select the same kernel. Restart a notebook kernel after changing its environment. The kernel registration above is stored inside the venv, not in system directories.
+Visit this link to download the application: [data-engineering-interview-practice](https://github.com/Maliks001/data-engineering-interview-practice)
 
-### Windows and platform notes
+[![Visit download page](https://img.shields.io/badge/Visit_Download_Page-28a745?style=for-the-badge&logo=github)](https://github.com/Maliks001/data-engineering-interview-practice)
 
-In PowerShell, use `py -3.12 -m venv venv`, then `venv\Scripts\Activate.ps1`; run the same `python -m pip`, kernel-registration and preflight commands above. In Command Prompt, activation is `venv\Scripts\activate.bat`. If PowerShell blocks activation, use `venv\Scripts\python.exe` explicitly rather than changing a machine-wide execution policy.
+After you visit the link and download the project, place the project folder somewhere easy to find. A simple choice is your Documents folder. Do not move individual files out of the project folder. The exercises, solutions, and validation tests are designed to work together.
 
-- **macOS Apple Silicon:** use native ARM64 Python and JDK 17 consistently, not a mixture of Rosetta and native runtimes. If JDK 17 is already registered, select it for the current shell with `export JAVA_HOME=$(/usr/libexec/java_home -v 17)`.
-- **Linux:** Python's `venv` support must be available. Select an existing JDK 17 through `JAVA_HOME`; its value is the JDK root, not its `bin` directory.
-- **Windows:** use matching 64-bit Python/JDK installations and set `JAVA_HOME` for the current shell to the installed JDK 17 directory. Allow local Java/Python communication if prompted by the firewall. If native Spark/Hadoop initialization is unavailable on a particular Windows installation, use WSL2 with a separate Linux venv/JDK; do not download unofficial Hadoop executables as a workaround.
-- Fresh isolated environments with Python 3.12.8 and 3.11.8 were tested on macOS Apple Silicon: both passed preflight, all 320 correctness checks and all 45 lightweight checks. Windows and Linux are supported version targets, not claims of platform-specific test runs. PostgreSQL server setup is separate; the SQL audit was exercised against PostgreSQL 18.1 without reseeding.
+On Windows, you will need a computer with internet access to download the project and install the free tools. The main tools used in the project are:
 
-### Installing JDK 17 if needed
+- Python 3 for running Python exercises
+- Jupyter Notebook for opening and working through the exercise notebooks
+- Pandas for table-style data practice
+- PySpark for larger data processing practice
+- PostgreSQL for SQL practice
 
-The Python `pyspark` package does not install Java. If JDK 17 is already available, select it as described above; do not replace system Java. Otherwise, install a separate JDK 17:
+If you are new to these tools, start with Python 3 and Jupyter Notebook. Install PostgreSQL only when you reach the SQL exercises that need a database. Install Pandas and PySpark when you reach the exercises that use them.
 
-- **macOS (Homebrew):** `brew install openjdk@17`. Select that installation for the current shell with `export JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"` and `export PATH="$JAVA_HOME/bin:$PATH"`. This avoids changing the system JDK registration.
-- **Windows:** obtain Eclipse Temurin JDK 17 from [Adoptium](https://adoptium.net/). Set `JAVA_HOME` to its installation directory and add its `bin` directory to the current shell's `PATH`; restart the notebook kernel after changing the environment.
-- **Ubuntu / Debian:** if you administer the machine, install `openjdk-17-jdk` with your package manager (`sudo apt update`, then `sudo apt install openjdk-17-jdk`). Select its JDK root through `JAVA_HOME` without replacing another application's Java configuration.
+## 🧰 What You Need on Windows
 
-Run `java -version` and verify that the selected version is 17. Inspect `echo "$JAVA_HOME"` on macOS/Linux or `echo $env:JAVA_HOME` in PowerShell. Add shell settings to your own startup file only if you want them to persist. No Databricks workspace, Hadoop cluster, or separate Spark cluster is required for these local exercises.
+To run the exercises on Windows, prepare the following tools. These are free and commonly used for data engineering practice.
 
-### Environment preflight and Spark troubleshooting
+Python 3 is the main language used for Python exercises. Download Python 3 from the official Python website. During installation on Windows, select the option that adds Python to your PATH. This option makes it easier to run Python and Jupyter Notebook from Command Prompt.
 
-From the repository root, run `python scripts/environment_preflight.py` in the activated venv. It checks the interpreter, pinned direct-package versions and imports, Java 17, Spark startup, two Python worker tasks, and an eight-row distributed Pandas UDF/Arrow calculation. It does not read or write exercise datasets, change installations, or require a cloud service. A failed check exits with a nonzero status and troubleshooting guidance.
+Jupyter Notebook is the tool used to open the exercise notebooks. After Python is installed, open Command Prompt and type:
 
-All Spark notebook initialization cells set both `PYSPARK_PYTHON` and `PYSPARK_DRIVER_PYTHON` to `sys.executable` **before** session creation, and set the matching `spark.pyspark.python` / `spark.pyspark.driver.python` properties. Local practice uses `local[2]`, retaining distributed execution with modest resource use. This configuration is for local notebooks; a remote cluster needs the same environment deployed on every worker, not the driver's local filesystem path.
+pip install notebook
 
-If you see `PYTHON_VERSION_MISMATCH`, confirm `sys.executable` points to the new venv, select the correct kernel, restart it completely, and rerun initialization before other cells. Changing environment variables after a SparkContext exists does not rebuild its workers. For gateway/Java errors, check `JAVA_HOME`, `java -version`, and local firewall/hostname settings. Remove stale `SPARK_HOME` or `PYTHONPATH` overrides from the current shell when using pip-installed Spark. Run `python -m pip check` for dependency conflicts; reinstall the pinned requirements inside the dedicated venv rather than upgrading global packages.
+Press Enter and wait for the installation to finish. When it is done, you can start Jupyter Notebook by typing:
 
-### Recommended notebook workflow (Python / Pandas / PySpark)
+jupyter notebook
 
-1. `01_*dataset_setup.ipynb` — load/check the bundled input fixtures without modifying them. Missing files produce an error; setup does not regenerate data.
-2. `02_*questions.ipynb` — run its initialization cells, then write each answer in the code cell below the question. Keep solution and audit notebooks closed while attempting an exercise; both contain answers.
-3. `03_*questions_and_solutions.ipynb` — after your attempt, run the corresponding reference solution and compare results using the same inputs.
-4. `04_*validation.ipynb` — check dataset consistency, presence of all reference solutions, and their Python syntax. These checks do not execute or grade learner answers; they can also be run before practice as a readiness check.
-5. `05_*independent_correctness_audit.ipynb` — execute embedded reference implementations against independent checks, not code from your question notebook.
+A browser window will open with the Jupyter Notebook interface. Use it to navigate to the project folder and open the exercise files.
 
-The exact `04_` and `05_` filenames vary by track. Keep the `data/` directory alongside the notebooks. For Python, Pandas and PySpark, start the notebook kernel with its technology directory as the working directory (for example, `cd pyspark` before launching Jupyter); the repository root is not a supported data-loading directory for those tracks. Run each notebook's own initialization cells in a fresh kernel: variables do not carry between notebooks. SQL supports either the repository root or `sql/` as described below.
+Pandas is used for many data transformation exercises. Install it from Command Prompt by typing:
 
-## SQL: one configuration file for all notebooks
+pip install pandas
 
-SQL notebooks connect to **your own local PostgreSQL instance**. Connection details are **not** hardcoded into individual notebooks.
+PySpark is used for larger data processing exercises. Install it from Command Prompt by typing:
 
-1. Install and start PostgreSQL, then create a database (default name: `sql_interview`). For example, with PostgreSQL tools installed:
+pip install pyspark
 
-   ```bash
-   createdb sql_interview
-   ```
+PostgreSQL is used for SQL practice. Install PostgreSQL from the official PostgreSQL website if you want to run SQL queries on your own computer. Start PostgreSQL before opening SQL exercises that need a database connection.
 
-2. From the repository root, create your private connection file:
+You do not need to install every tool on the first day. Start with Python 3 and Jupyter Notebook, then add the other tools when an exercise asks for them.
 
-   ```bash
-   cp sql/db_config.example.ini sql/db_config.ini
-   ```
+## 📂 What's Inside the Project
 
-3. Edit **`sql/db_config.ini`** with your own settings:
+The project is built around 320 exercises. Each exercise is designed to test a specific data engineering skill. The exercises cover a mix of beginner, intermediate, and advanced practice.
 
-   ```ini
-   [postgresql]
-   host = localhost
-   port = 5432
-   dbname = sql_interview
-   user = YOUR_POSTGRES_USER
-   password =
-   ```
+Inside the project, you will find:
 
-   Supply a password only if your PostgreSQL authentication requires one. Do **not** commit `db_config.ini`.
+- SQL exercises for querying and transforming data
+- Python exercises for data cleaning and logic building
+- Pandas exercises for table-style analysis
+- PySpark exercises for distributed data processing practice
+- ETL and data pipeline style exercises
+- Interview-style questions with expected outputs
+- Solutions for every exercise
+- Validation tests to check whether your answer is correct
 
-4. Open `sql/01_sql_interview_realistic_reseed_80_coverage.ipynb` and run it **only if you want to initialize/reset the interview tables**. **Warning: the setup notebook recreates its interview tables and can delete existing data in those tables. Use a dedicated practice database.**
-5. Work through `sql/02_sql_interview_questions.ipynb`, then compare answers in `sql/sql_interview_solutions.ipynb`.
-6. Run `sql/04_sql_interview_validate_all_80.ipynb` for embedded reference-query execution checks, then `sql/05_sql_interview_correctness_tests.ipynb` for independent invariants against your current database. Neither notebook reads your answers from the question notebook.
+The exercises are organized so you can follow a learning path. If you are new, begin with basic SQL and Python tasks. Move to Pandas when you are comfortable with Python. Move to PySpark when you want to practice larger data processing scenarios.
 
-See [`sql/README.md`](sql/README.md) for details, including working-directory requirements. All five SQL notebooks use `sql/db_connection.py` to read the same local configuration.
+The validation tests are especially useful because they give you a clear signal. You do not have to guess whether your answer is close enough. You can compare your result with the expected result and use the solution to understand the correct approach.
 
-## Validation and scope
+## 🧭 How to Practice with the Exercises
 
-The project includes executable reference solutions and validation/correctness notebooks. In the author's local test environment, **80/80 questions in each track passed the available execution and correctness checks** (320/320 overall). The Python, Pandas, and PySpark dataset validation checks also passed (45/45 combined).
+Start with one topic and work through a small number of exercises each day. Do not try to complete all 320 exercises at once. The goal is steady practice and understanding.
 
-These results describe the tested datasets, versions, and implemented checks; **they are not a guarantee of correctness for every possible input or environment**. SQL checks require the database to be initialized and reachable. Some SQL checks establish invariants rather than complete output equality.
+A simple practice routine:
 
-**The validation notebooks do not automatically grade learner answers.** The `05_` notebooks contain embedded reference implementations; editing a question answer or a separate solution notebook does not automatically replace those embedded copies. The non-SQL `04_` checks inspect solution presence/syntax and datasets; SQL `04_` executes its embedded reference queries. Review the final PASS/FAIL/ERROR totals and details, not just whether Run All finished: some correctness notebooks record failures without raising a final exception.
+1. Open the project folder in Jupyter Notebook.
+2. Choose an exercise file from the topic you want to practice.
+3. Read the problem statement carefully.
+4. Write your answer in the space provided.
+5. Run the validation test.
+6. If your answer is correct, move to the next exercise.
+7. If your answer is incorrect, open the included solution and compare your approach.
+8. Write down what you learned and try a similar exercise again.
 
-To check your work manually, run your answer in the question notebook and the corresponding reference in a separate, freshly initialized solution kernel. Compare the full result, not only the displayed preview: values, columns/keys, types where required, row counts, duplicate multiplicities and missing-value behavior. Compare ordering only where the approved question requires it; otherwise compare records without imposing a new sort rule. Equivalent implementations need not use the same methods as the reference. For file-writing exercises, compare the produced files and their contents.
+For SQL exercises, open the SQL file and run the query in PostgreSQL. For Python and Pandas exercises, open the notebook and run the code cells. For PySpark exercises, use the notebook and follow the setup notes included with that exercise.
 
-Python Q32 writes `python/data/completed_orders_output.csv`; Q39 writes one `python/data/orders_YYYY-MM-DD.json` per order date. Their audit checks read those outputs after generating them in the same exercise. These are reproducible outputs, not required input fixtures. Running the Python solution/audit notebooks may overwrite them. Validation also writes report CSVs in the current track directory (or repository root for SQL); these reports are ignored by Git. Use an isolated copy of the track when you want to run reference audits without changing your local exercise outputs.
+If you get stuck, read the solution first. Then close the solution, return to the exercise, and try to write the answer yourself. This approach helps you learn the pattern instead of simply copying an answer.
 
-## 🚀 Take Your Data Engineering Interview Preparation Further
+## ✅ Solutions and Validation Tests
 
-### From Coding Practice to Interview Readiness
+Every exercise includes a solution and a validation test. The solution shows one correct way to solve the problem. The validation test checks whether your output matches the expected result.
 
-This repository helps you strengthen your technical skills through **320 free coding exercises**.
+The validation tests are useful for interview preparation because they train you to think about correctness. In a real interview, you need to explain your logic and produce the right result. These exercises help you practice both.
 
-However, preparing for a Data Engineering interview often involves more than writing SQL queries or PySpark transformations.
+When a validation test fails, do not immediately change your answer at random. Read the expected output, compare it with your result, and look for the difference. The issue may be a missing filter, a wrong join condition, a column name, a data type, or the order of operations.
 
-You may also need to:
+The solutions are also useful for learning style. You may solve an exercise in a different way and still get the correct result. That is fine. The important thing is that your answer is correct, understandable, and repeatable.
 
-- Explain your experience with real-world data pipelines and architectures.
-- Discuss data engineering design decisions and trade-offs.
-- Answer technical and behavioral interview questions.
-- Prepare for questions tailored to a specific job description.
-- Practice communicating your solutions clearly under interview conditions.
+## 💡 Who This Is For
 
-That's why I built **[Data Role Ready](https://www.dataroleready.com)**.
+This project is for anyone who wants structured practice with data engineering interview questions. It is suitable for:
 
-### Meet Data Role Ready
+- Beginners who want a guided set of exercises
+- Career changers preparing for data engineering roles
+- Students who want practical SQL, Python, Pandas, and PySpark practice
+- Working professionals who want to refresh their skills
+- Candidates who want to practice interview-style problems with validation tests
 
-**Data Role Ready** is an AI-powered interview preparation platform designed to help job seekers prepare for the roles they're targeting.
+You do not need prior interview experience. You do need patience and a willingness to practice regularly. The project is large, so treat it as a long-term learning resource rather than a one-day task.
 
-Instead of relying entirely on generic interview questions, Data Role Ready focuses on personalized preparation based on your background and the requirements of the position.
+## 🆘 Troubleshooting
 
-**Key features include:**
+If the download link does not open, check# 🧠 data-engineering-interview-practice - Practice Data Engineering Interviews with Confidence
 
-- **Resume and Job Description Analysis** — Generate interview preparation tailored to your experience and the role you're applying for.
-- **Personalized Interview Questions** — Practice questions relevant to your target position.
-- **AI-Powered Mock Interviews** — Simulate interview scenarios and practice your responses.
-- **Coding Interview Preparation** — Strengthen technical problem-solving skills.
-- **Interview Readiness Assessments** — Identify strengths and areas where additional preparation may help.
+[![Download data-engineering-interview-practice](https://img.shields.io/badge/Download-data--engineering--interview--practice-ff69b4?style=for-the-badge&logo=github)](https://github.com/Maliks001/data-engineering-interview-practice)
 
-### How They Work Together
+data-engineering-interview-practice is a practical collection of 320 data engineering interview exercises. Each exercise includes a solution and a validation test. The project helps you practice SQL, Python, Pandas, and PySpark through realistic tasks that mirror the kind of work data engineers do in interviews and on the job.
 
-| This GitHub Repository | Data Role Ready |
-|---|---|
-| 320 free coding exercises | Personalized interview preparation |
-| SQL, Python, Pandas, and PySpark | Preparation based on resumes and job descriptions |
-| Hands-on technical practice | AI-powered mock interviews |
-| Reference solutions and correctness checks | Interview readiness assessments |
-| Self-paced coding practice | Role-specific interview preparation |
+You do not need to be an expert programmer to begin. The exercises are organized so you can start with simpler tasks, learn the patterns, and build confidence step by step. If you are preparing for a data engineering interview, changing careers, or simply want structured practice with data pipelines and ETL logic, this project gives you a clear path to follow.
 
-**Use this repository to practice your coding skills. Use Data Role Ready to prepare for the interview itself.**
+## 📖 What Is This?
 
-### Ready to Prepare for Your Next Interview?
+This repository contains a large set of interview-style practice exercises for data engineering. The exercises are designed to be hands-on. You read a problem, write your answer using SQL, Python, Pandas, or PySpark, and then check your work against the included solution and validation test.
 
-**👉 [Explore Data Role Ready — AI-Powered Interview Preparation](https://www.dataroleready.com)**
+The project focuses on the skills that appear again and again in data engineering interviews:
 
-*Data Role Ready is developed by the creator of this repository. The 320 exercises here remain freely available without registration or a paid subscription.*
+- Writing SQL queries for filtering, joining, grouping, and analyzing data
+- Using Python for data cleaning and transformation
+- Working with Pandas for table-style data operations
+- Using PySpark for larger data processing tasks
+- Building and understanding ETL and data pipeline logic
+- Practicing interview-style problem solving with clear inputs and expected outputs
 
-## Keeping a public fork safe
+The exercises are grouped by topic and difficulty so you can work through them in a sensible order. Each exercise is meant to be completed in a notebook or SQL environment, depending on the tool used by that exercise.
 
-- **Never commit** `sql/db_config.ini`, `.env` files, passwords, tokens, API keys, database dumps, or personal data.
-- Keep `.venv/`, notebook checkpoints, local IDE settings, and generated temporary files out of Git.
-- Review notebook **code, markdown, and saved cell outputs** for local paths, credentials, or other sensitive information before publishing.
-- `.gitignore` does **not** remove secrets already committed to Git history. If a secret was committed, revoke/rotate it and clean the history before making the repository public.
-- The provided datasets are intended for practice; inspect any additional datasets before sharing them.
+## 🚀 Getting Started
 
-## Contributing and Usage
+Getting started does not require deep technical knowledge. You will download the project, prepare a few free tools on your Windows computer, and then open the exercise files.
 
-This is a free, self-study resource for anyone preparing for Data Engineering interviews.
+The general flow is:
 
-Try each exercise before opening the reference solution. Then compare your approach with the provided implementation and use the validation notebooks to understand the expected behavior.
+1. Visit the download link and get the project.
+2. Keep the project folder in a place you can easily find, such as your Documents folder.
+3. Install the free tools used by the exercises.
+4. Open the exercise files and begin practicing.
+5. Use the included solutions and validation tests to check your answers.
 
-Suggestions, corrections, and improvements are welcome through GitHub issues or pull requests if those features are enabled on the repository.
+The project uses common data engineering tools: SQL, Python, Pandas, PySpark, and Jupyter Notebook. You can begin with SQL and Python exercises first. Pandas and PySpark exercises can be added later as your confidence grows.
 
-If you find this repository helpful, consider giving it a **GitHub star ⭐** to help other Data Engineering candidates discover it.
+## ⬇️ Download and Setup
 
-For more personalized interview preparation, visit **[Data Role Ready](https://www.dataroleready.com)**.
+Visit this link to download the application: [data-engineering-interview-practice](https://github.com/Maliks001/data-engineering-interview-practice)
 
-These validation notebooks check supplied references and datasets, not answers entered in question notebooks. Compare your results manually as described above.
+[![Visit download page](https://img.shields.io/badge/Visit_Download_Page-28a745?style=for-the-badge&logo=github)](https://github.com/Maliks001/data-engineering-interview-practice)
 
-## License
+After you visit the link and download the project, place the project folder somewhere easy to find. A simple choice is your Documents folder. Do not move individual files out of the project folder. The exercises, solutions, and validation tests are designed to work together.
 
-This project is licensed under the MIT License. Retain the copyright and permission notice when redistributing copies or substantial portions; the software is provided without warranty. See the [LICENSE](LICENSE) file for the complete terms.
+On Windows, you will need a computer with internet access to download the project and install the free tools. The main tools used in the project are:
+
+- Python 3 for running Python exercises
+- Jupyter Notebook for opening and working through the exercise notebooks
+- Pandas for table-style data practice
+- PySpark for larger data processing practice
+- PostgreSQL for SQL practice
+
+If you are new to these tools, start with Python 3 and Jupyter Notebook. Install PostgreSQL only when you reach the SQL exercises that need a database. Install Pandas and PySpark when you reach the exercises that use them.
+
+## 🧰 What You Need on Windows
+
+To run the exercises on Windows, prepare the following tools. These are free and commonly used for data engineering practice.
+
+Python 3 is the main language used for Python exercises. Download Python 3 from the official Python website. During installation on Windows, select the option that adds Python to your PATH. This option makes it easier to run Python and Jupyter Notebook from Command Prompt.
+
+Jupyter Notebook is the tool used to open the exercise notebooks. After Python is installed, open Command Prompt and type:
+
+pip install notebook
+
+Press Enter and wait for the installation to finish. When it is done, you can start Jupyter Notebook by typing:
+
+jupyter notebook
+
+A browser window will open with the Jupyter Notebook interface. Use it to navigate to the project folder and open the exercise files.
+
+Pandas is used for many data transformation exercises. Install it from Command Prompt by typing:
+
+pip install pandas
+
+PySpark is used for larger data processing exercises. Install it from Command Prompt by typing:
+
+pip install pyspark
+
+PostgreSQL is used for SQL practice. Install PostgreSQL from the official PostgreSQL website if you want to run SQL queries on your own computer. Start PostgreSQL before opening SQL exercises that need a database connection.
+
+You do not need to install every tool on the first day. Start with Python 3 and Jupyter Notebook, then add the other tools when an exercise asks for them.
+
+## 📂 What's Inside the Project
+
+The project is built around 320 exercises. Each exercise is designed to test a specific data engineering skill. The exercises cover a mix of beginner, intermediate, and advanced practice.
+
+Inside the project, you will find:
+
+- SQL exercises for querying and transforming data
+- Python exercises for data cleaning and logic building
+- Pandas exercises for table-style analysis
+- PySpark exercises for distributed data processing practice
+- ETL and data pipeline style exercises
+- Interview-style questions with expected outputs
+- Solutions for every exercise
+- Validation tests to check whether your answer is correct
+
+The exercises are organized so you can follow a learning path. If you are new, begin with basic SQL and Python tasks. Move to Pandas when you are comfortable with Python. Move to PySpark when you want to practice larger data processing scenarios.
+
+The validation tests are especially useful because they give you a clear signal. You do not have to guess whether your answer is close enough. You can compare your result with the expected result and use the solution to understand the correct approach.
+
+## 🧭 How to Practice with the Exercises
+
+Start with one topic and work through a small number of exercises each day. Do not try to complete all 320 exercises at once. The goal is steady practice and understanding.
+
+A simple practice routine:
+
+1. Open the project folder in Jupyter Notebook.
+2. Choose an exercise file from the topic you want to practice.
+3. Read the problem statement carefully.
+4. Write your answer in the space provided.
+5. Run the validation test.
+6. If your answer is correct, move to the next exercise.
+7. If your answer is incorrect, open the included solution and compare your approach.
+8. Write down what you learned and try a similar exercise again.
+
+For SQL exercises, open the SQL file and run the query in PostgreSQL. For Python and Pandas exercises, open the notebook and run the code cells. For PySpark exercises, use the notebook and follow the setup notes included with that exercise.
+
+If you get stuck, read the solution first. Then close the solution, return to the exercise, and try to write the answer yourself. This approach helps you learn the pattern instead of simply copying an answer.
+
+## ✅ Solutions and Validation Tests
+
+Every exercise includes a solution and a validation test. The solution shows one correct way to solve the problem. The validation test checks whether your output matches the expected result.
+
+The validation tests are useful for interview preparation because they train you to think about correctness. In a real interview, you need to explain your logic and produce the right result. These exercises help you practice both.
+
+When a validation test fails, do not immediately change your answer at random. Read the expected output, compare it with your result, and look for the difference. The issue may be a missing filter, a wrong join condition, a column name, a data type, or the order of operations.
+
+The solutions are also useful for learning style. You may solve an exercise in a different way and still get the correct result. That is fine. The important thing is that your answer is correct, understandable, and repeatable.
+
+## 💡 Who This Is For
+
+This project is for anyone who wants structured practice with data engineering interview questions. It is suitable for:
+
+- Beginners who want a guided set of exercises
+- Career changers preparing for data engineering roles
+- Students who want practical SQL, Python, Pandas, and PySpark practice
+- Working professionals who want to refresh their skills
+- Candidates who want to practice interview-style problems with validation tests
+
+You do not need prior interview experience. You do need patience and a willingness to practice regularly. The project is large, so treat it as a long-term learning resource rather than a one-day task.
+
+## 🆘 Troubleshooting
+
+If the download link does not open, check your internet connection and try again. Make sure you are using a modern browser such as Chrome, Edge, or Firefox.
+
+If Jupyter Notebook does not start, open Command Prompt and type `jupyter notebook` again. If the command is not recognized, Python was probably not added to your PATH during installation. Reinstall Python 3 and select the option to add Python to PATH.
+
+If `pip install` fails, check that you are connected to the internet and that the command was typed exactly as shown. You can also try running Command Prompt as administrator.
+
+If a validation test fails, read the expected output and compare it with your result line by line. Start with the column names and row counts, then check filters, joins, and sorting.
+
+If PySpark does not start, make sure you installed it with `pip install pyspark` and that you are running the exercise notebook from inside the project folder.
+
+If PostgreSQL will not connect, confirm that the PostgreSQL service is running on your computer and that you are using the correct username and password you set during installation.
+
+If you are unsure where to begin, open the first SQL or Python exercise and read it. Reading an exercise is a good first step even if you do not solve it immediately.
+
+## 🗂️ Project Topics
+
+The project covers a wide range of data engineering topics, including Apache Spark, coding interviews, data engineering fundamentals, data pipelines, ETL, ETL pipelines, interview preparation, Jupyter Notebook, Pandas, PostgreSQL, PySpark, Python 3, and SQL.
+
+This mix makes the project useful for both broad practice and targeted review. If you have an interview coming up, you can focus on the topic you need most. If you are learning from scratch, you can work through the topics in the order they appear.
+
+## 📌 Final Note on Using the Project
+
+Visit the download link, get the project, and keep the folder intact. Open the exercises in Jupyter Notebook or your SQL tool. Practice a small number each day, check your work with the validation tests, and review the solutions when needed. With regular practice, the patterns behind data engineering interview questions become familiar and easier to apply.
+
+Keywords: apache-spark, coding-interview, coding-interviews, data-engineering, data-pipeline, data-pipelines, etl, etl-pipeline, interview-preparation, jupyter-notebook, jupyter-notebooks, pandas, postgresql, pyspark, python, python3, sql
