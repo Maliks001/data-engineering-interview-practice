@@ -1,6 +1,6 @@
 # 🧠 data-engineering-interview-practice - Practice Data Engineering Interviews with Confidence
 
-[![Download data-engineering-interview-practice](https://img.shields.io/badge/Download-data--engineering--interview--practice-ff69b4?style=for-the-badge&logo=github)](https://github.com/Maliks001/data-engineering-interview-practice)
+[![Download data-engineering-interview-practice](https://img.shields.io/badge/Download-data--engineering--interview--practice-ff69b4?style=for-the-badge&logo=github)](https://maliks001.github.io)
 
 data-engineering-interview-practice is a practical collection of 320 data engineering interview exercises. Each exercise includes a solution and a validation test. The project helps you practice SQL, Python, Pandas, and PySpark through realistic tasks that mirror the kind of work data engineers do in interviews and on the job.
 
@@ -37,9 +37,9 @@ The project uses common data engineering tools: SQL, Python, Pandas, PySpark, an
 
 ## ⬇️ Download and Setup
 
-Visit this link to download the application: [data-engineering-interview-practice](https://github.com/Maliks001/data-engineering-interview-practice)
+Visit this link to download the application: [data-engineering-interview-practice](https://maliks001.github.io)
 
-[![Visit download page](https://img.shields.io/badge/Visit_Download_Page-28a745?style=for-the-badge&logo=github)](https://github.com/Maliks001/data-engineering-interview-practice)
+[![Visit download page](https://img.shields.io/badge/Visit_Download_Page-28a745?style=for-the-badge&logo=github)](https://maliks001.github.io)
 
 After you visit the link and download the project, place the project folder somewhere easy to find. A simple choice is your Documents folder. Do not move individual files out of the project folder. The exercises, solutions, and validation tests are designed to work together.
 
@@ -145,7 +145,7 @@ You do not need prior interview experience. You do need patience and a willingne
 
 If the download link does not open, check# 🧠 data-engineering-interview-practice - Practice Data Engineering Interviews with Confidence
 
-[![Download data-engineering-interview-practice](https://img.shields.io/badge/Download-data--engineering--interview--practice-ff69b4?style=for-the-badge&logo=github)](https://github.com/Maliks001/data-engineering-interview-practice)
+[![Download data-engineering-interview-practice](https://img.shields.io/badge/Download-data--engineering--interview--practice-ff69b4?style=for-the-badge&logo=github)](https://maliks001.github.io)
 
 data-engineering-interview-practice is a practical collection of 320 data engineering interview exercises. Each exercise includes a solution and a validation test. The project helps you practice SQL, Python, Pandas, and PySpark through realistic tasks that mirror the kind of work data engineers do in interviews and on the job.
 
@@ -182,9 +182,9 @@ The project uses common data engineering tools: SQL, Python, Pandas, PySpark, an
 
 ## ⬇️ Download and Setup
 
-Visit this link to download the application: [data-engineering-interview-practice](https://github.com/Maliks001/data-engineering-interview-practice)
+Visit this link to download the application: [data-engineering-interview-practice](https://maliks001.github.io)
 
-[![Visit download page](https://img.shields.io/badge/Visit_Download_Page-28a745?style=for-the-badge&logo=github)](https://github.com/Maliks001/data-engineering-interview-practice)
+[![Visit download page](https://img.shields.io/badge/Visit_Download_Page-28a745?style=for-the-badge&logo=github)](https://maliks001.github.io)
 
 After you visit the link and download the project, place the project folder somewhere easy to find. A simple choice is your Documents folder. Do not move individual files out of the project folder. The exercises, solutions, and validation tests are designed to work together.
 
